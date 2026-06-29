@@ -35,6 +35,10 @@ namespace MoreLinq
         /// <remarks>
         /// This operator uses deferred execution and streams its results.
         /// </remarks>
+        /// <exception cref="ArgumentNullException">
+        /// <paramref name="source"/> is <see langword="null"/>.</exception>
+        /// <exception cref="ArgumentOutOfRangeException">
+        /// <paramref name="step"/> is less than or equal to zero.</exception>
         /// <example>
         /// <code><![CDATA[
         /// int[] numbers = { 1, 2, 3, 4, 5 };
@@ -46,7 +50,7 @@ namespace MoreLinq
         public static IEnumerable<TSource> TakeEvery<TSource>(this IEnumerable<TSource> source, int step)
         {
             if (source == null) throw new ArgumentNullException(nameof(source));
-            if (step <= 0) throw new ArgumentOutOfRangeException(nameof(step));
+            if (step <= 0) throw new ArgumentOutOfRangeException(nameof(step), step, "Step must be greater than zero.");
             return source.Where((_, i) => i % step == 0);
         }
     }

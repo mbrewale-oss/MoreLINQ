@@ -18,6 +18,7 @@
 namespace MoreLinq.Test
 {
     using NUnit.Framework;
+    using System;
 
     [TestFixture]
     public class TakeEveryTest
@@ -34,6 +35,22 @@ namespace MoreLinq.Test
         {
             Assert.That(() => new object[0].TakeEvery(0),
                         Throws.ArgumentOutOfRangeException("step"));
+        }
+
+        [Test]
+        public void TakeEveryNegativeStepReportsActualValue()
+        {
+            var e = Assert.Throws<ArgumentOutOfRangeException>(() => new object[0].TakeEvery(-5).Consume());
+            Assert.That(e.ParamName, Is.EqualTo("step"));
+            Assert.That(e.ActualValue, Is.EqualTo(-5));
+        }
+
+        [Test]
+        public void TakeEveryZeroStepReportsActualValue()
+        {
+            var e = Assert.Throws<ArgumentOutOfRangeException>(() => new object[0].TakeEvery(0).Consume());
+            Assert.That(e.ActualValue, Is.EqualTo(0));
+            Assert.That(e.Message, Does.Contain("greater than zero"));
         }
 
         [Test]
